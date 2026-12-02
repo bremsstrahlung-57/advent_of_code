@@ -25,7 +25,13 @@ func run(day int, sample bool) error {
 	if day < 1 || day > 25 {
 		return fmt.Errorf("day must be between 1 and 25")
 	}
-	if day != 1 {
+	var runDay func([]string)
+	switch day {
+	case 1:
+		runDay = runDay01
+	case 2:
+		runDay = runDay02
+	default:
 		return fmt.Errorf("no solution starter registered for day %d yet", day)
 	}
 
@@ -41,7 +47,7 @@ func run(day int, sample bool) error {
 	if err != nil {
 		return err
 	}
-	runDay01(lines)
+	runDay(lines)
 	return nil
 }
 

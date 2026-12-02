@@ -1,4 +1,5 @@
 /inputs/day[0-9][0-9].txt
+/inputs/day[0-9][0-9]_sample.txt
 /target
 .leaderboard-key
 /temp
