@@ -1,7 +1,7 @@
-mod day07;
+mod day08;
 
 fn main() {
-    if let Err(e) = day07::run() {
+    if let Err(e) = day08::run() {
         eprintln!("run() failed: {e}");
     }
 }
