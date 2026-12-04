@@ -3,6 +3,11 @@ package main
 import "fmt"
 
 func runDay03(lines []string) {
+	fmt.Printf("Part 1: %d\n", day03Part1(lines))
+	fmt.Printf("Part 2: %d\n", day03Part2(lines))
+}
+
+func day03Part1(lines []string) int {
 	var matrix [][]string
 
 	for _, r := range lines {
@@ -46,5 +51,9 @@ func runDay03(lines []string) {
 		}
 	}
 
-	fmt.Print(squares / 4)
+	return squares / 4
+}
+
+func day03Part2(lines []string) int {
+	return day03Part1(lines)
 }

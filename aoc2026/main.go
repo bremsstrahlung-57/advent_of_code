@@ -33,6 +33,8 @@ func run(day int, sample bool) error {
 		runDay = runDay02
 	case 3:
 		runDay = runDay03
+	case 4:
+		runDay = runDay04
 	default:
 		return fmt.Errorf("no solution starter registered for day %d yet", day)
 	}

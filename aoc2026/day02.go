@@ -3,10 +3,12 @@ package main
 import "fmt"
 
 func runDay02(lines []string) {
-	order := []string{"r", "v", "b", "g", "y", "o"}
 	dict := map[string]int{"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}
-	hashmap := map[string]int{"r": 0, "o": 0, "y": 0, "g": 0, "b": 0, "v": 0}
+	fmt.Printf("Part 1: %d\n", day02Part1(lines, dict))
+	fmt.Printf("Part 2: %d\n", day02Part2(lines, dict))
+}
 
+func day02Part1(lines []string, dict map[string]int) int {
 	total_distance := 0
 	prev := "r"
 	for _, line := range lines {
@@ -17,12 +19,22 @@ func runDay02(lines []string) {
 			}
 			total_distance += distance
 			prev = string(char)
+		}
+	}
+	return total_distance
+}
+
+func day02Part2(lines []string, dict map[string]int) int {
+	order := []string{"r", "v", "b", "g", "y", "o"}
+	hashmap := map[string]int{}
+	for _, line := range lines {
+		for _, char := range line {
 			hashmap[string(char)]++
 		}
 	}
 
 	cost := 0
-	prev = "r"
+	prev := "r"
 	for _, i := range order {
 		value := hashmap[i]
 		if value != 0 {
@@ -35,6 +47,5 @@ func runDay02(lines []string) {
 		}
 	}
 
-	fmt.Printf("Part 1: %d\n", total_distance)
-	fmt.Printf("Part 2: %d\n", cost)
+	return cost
 }
