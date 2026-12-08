@@ -239,4 +239,5 @@ func extract(
 				int(math.Round(row[n+1]))
 		}
 	}
+	panic("Could not uniquely determine " + target)
 }
