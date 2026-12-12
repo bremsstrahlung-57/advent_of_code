@@ -8,7 +8,6 @@ import (
 
 func runDay12(lines []string) {
 	fmt.Printf("Part 1: %d\n", day12Part1(lines))
-	fmt.Printf("Part 2: %d\n", day12Part2(lines))
 }
 
 type room12 struct {
@@ -382,8 +381,4 @@ func solve12(lines []string, expansions int) int64 {
 
 func day12Part1(lines []string) int64 {
 	return solve12(lines, 8)
-}
-
-func day12Part2(lines []string) int64 {
-	return 0
 }
